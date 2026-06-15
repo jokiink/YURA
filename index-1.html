@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perempuan Berdaya — Mengenali & Keluar dari Hubungan Toxic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --rose:    #C0445A;
+    --rose-lt: #F2B8C2;
+    --cream:   #FDF6F0;
+    --ink:     #1C1016;
+    --muted:   #7A5C64;
+    --sage:    #4D7A6A;
+    --sage-lt: #C8E0D9;
+    --gold:    #D4965A;
+    --white:   #FFFFFF;
+    --border:  #E8D5DA;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,246,240,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--rose); font-weight: 700;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-size: .85rem; font-weight: 500; color: var(--muted);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-sos {
+    background: var(--rose); color: var(--white);
+    border: none; border-radius: 100px; padding: .45rem 1.1rem;
+    font-size: .82rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .2s;
+  }
+  .nav-sos:hover { background: #a03349; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1C1016 0%, #3D1A24 50%, #5C2135 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 8rem 2rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(192,68,90,.3) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; max-width: 720px; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: .75rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--rose-lt);
+    border: 1px solid rgba(240,184,194,.3);
+    padding: .35rem 1rem; border-radius: 100px; margin-bottom: 1.8rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    color: var(--white); line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em { color: var(--rose-lt); font-style: italic; }
+  .hero p {
+    font-size: 1.05rem; color: rgba(255,255,255,.7);
+    max-width: 540px; margin: 0 auto 2.2rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rose); color: var(--white);
+    border: none; border-radius: 100px; padding: .8rem 2rem;
+    font-size: .95rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: inline-block;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: #a03349; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,.4); border-radius: 100px;
+    padding: .8rem 2rem; font-size: .95rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: inline-block;
+    transition: border-color .2s;
+  }
+  .btn-outline:hover { border-color: var(--white); }
+  .hero-stat-row {
+    display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 3.5rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,.12);
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--rose-lt); display: block;
+  }
+  .hero-stat small { font-size: .78rem; color: rgba(255,255,255,.5); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--rose); margin-bottom: .6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    margin-bottom: 1rem; line-height: 1.25;
+  }
+  .section-sub {
+    color: var(--muted); max-width: 580px; margin-bottom: 3rem;
+  }
+
+  /* ── QUIZ ── */
+  #quiz { background: var(--white); }
+  .quiz-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem; max-width: 680px;
+  }
+  .quiz-progress {
+    height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 1.8rem;
+  }
+  .quiz-progress-fill {
+    height: 100%; background: var(--rose); border-radius: 2px;
+    transition: width .4s ease;
+  }
+  .quiz-q { font-size: 1.05rem; font-weight: 500; margin-bottom: 1.4rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: .65rem; }
+  .quiz-opt {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: .9rem 1.2rem;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: .95rem; text-align: left; transition: all .2s;
+    color: var(--ink);
+  }
+  .quiz-opt:hover { border-color: var(--rose); color: var(--rose); }
+  .quiz-opt.selected { border-color: var(--rose); background: #FFF0F3; color: var(--rose); font-weight: 600; }
+  .quiz-nav { display: flex; gap: 1rem; margin-top: 1.8rem; }
+  .quiz-next {
+    background: var(--rose); color: var(--white);
+    border: none; border-radius: 100px; padding: .7rem 1.8rem;
+    font-size: .9rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background .2s;
+  }
+  .quiz-next:hover { background: #a03349; }
+  .quiz-result {
+    display: none; text-align: center; padding: 1rem;
+  }
+  .quiz-result .result-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .quiz-result h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    margin-bottom: .8rem;
+  }
+  .quiz-result p { color: var(--muted); margin-bottom: 1.5rem; }
+  .score-badge {
+    display: inline-block;
+    font-size: 2rem; font-weight: 700; color: var(--rose);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: .5rem;
+  }
+
+  /* ── TANDA-TANDA ── */
+  #tanda { background: var(--cream); }
+  .signs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.2rem;
+  }
+  .sign-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: transform .2s, box-shadow .2s;
+    cursor: default;
+  }
+  .sign-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(192,68,90,.1); }
+  .sign-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+  .sign-card h4 { font-size: .95rem; font-weight: 600; margin-bottom: .5rem; }
+  .sign-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+  .sign-card.danger { border-left: 4px solid var(--rose); }
+  .sign-card.warning { border-left: 4px solid var(--gold); }
+  .sign-card.info { border-left: 4px solid #6A7DC0; }
+
+  /* ── SKENARIO ── */
+  #skenario { background: var(--white); }
+  .scenario-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .s-tab {
+    background: transparent; border: 1.5px solid var(--border);
+    border-radius: 100px; padding: .5rem 1.2rem; font-size: .85rem;
+    font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    color: var(--muted); transition: all .2s;
+  }
+  .s-tab.active { background: var(--rose); color: var(--white); border-color: var(--rose); }
+  .scenario-panel { display: none; }
+  .scenario-panel.active { display: block; }
+  .scenario-box {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+  }
+  .scenario-box h4 {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    margin-bottom: 1rem; color: var(--rose);
+  }
+  .chat-bubble-wrap { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.5rem; }
+  .bubble {
+    max-width: 80%; padding: .75rem 1rem; border-radius: 16px;
+    font-size: .9rem; line-height: 1.5;
+  }
+  .bubble.him {
+    background: #E8E0F0; color: var(--ink); align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .bubble.her {
+    background: var(--rose); color: var(--white); align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .bubble-label { font-size: .72rem; color: var(--muted); margin-bottom: .15rem; }
+  .bubble-label.right { text-align: right; }
+  .analysis-box {
+    background: #FFF7F0; border: 1.5px solid var(--gold);
+    border-radius: 12px; padding: 1.2rem 1.4rem; margin-top: 1rem;
+  }
+  .analysis-box h5 { font-size: .85rem; font-weight: 600; color: var(--gold); margin-bottom: .5rem; }
+  .analysis-box p { font-size: .85rem; color: var(--ink); }
+  .red-flag-list { list-style: none; margin-top: .8rem; }
+  .red-flag-list li { font-size: .83rem; padding: .25rem 0; color: var(--rose); }
+  .red-flag-list li::before { content: '🚩 '; }
+
+  /* ── LANGKAH ── */
+  #langkah { background: linear-gradient(180deg, var(--cream) 0%, var(--sage-lt) 100%); }
+  .steps-list { display: flex; flex-direction: column; gap: 0; }
+  .step-item {
+    display: flex; gap: 1.5rem; padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif; font-size: 2.2rem;
+    color: var(--sage); opacity: .5; min-width: 3rem; padding-top: .2rem;
+  }
+  .step-body h4 { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
+  .step-body p { font-size: .88rem; color: var(--muted); }
+
+  /* ── MITOS ── */
+  #mitos { background: var(--white); }
+  .myth-grid { display: flex; flex-direction: column; gap: 1rem; }
+  .myth-card {
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  }
+  .myth-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1.4rem; cursor: pointer; user-select: none;
+    background: var(--white); transition: background .15s;
+  }
+  .myth-header:hover { background: var(--cream); }
+  .myth-header span { font-weight: 500; font-size: .95rem; }
+  .myth-badge { font-size: .72rem; background: #FDECEA; color: var(--rose); padding: .2rem .6rem; border-radius: 100px; font-weight: 600; }
+  .myth-body { display: none; padding: 0 1.4rem 1.2rem; font-size: .88rem; color: var(--muted); }
+  .myth-card.open .myth-body { display: block; }
+  .myth-card.open .myth-header { background: var(--cream); }
+  .truth { background: var(--sage-lt); border-radius: 8px; padding: .8rem 1rem; margin-top: .8rem; font-size: .85rem; color: #1E4D40; }
+  .truth strong { display: block; margin-bottom: .3rem; color: var(--sage); }
+
+  /* ── BANTUAN ── */
+  #bantuan { background: #1C1016; color: var(--white); }
+  #bantuan .section-label { color: var(--rose-lt); }
+  #bantuan .section-title { color: var(--white); }
+  #bantuan .section-sub { color: rgba(255,255,255,.55); }
+  .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .help-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px; padding: 1.6rem;
+    transition: background .2s;
+  }
+  .help-card:hover { background: rgba(255,255,255,.09); }
+  .help-card .hc-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+  .help-card h4 { font-size: .95rem; font-weight: 600; margin-bottom: .3rem; color: var(--white); }
+  .help-card p { font-size: .82rem; color: rgba(255,255,255,.5); margin-bottom: .8rem; }
+  .help-card a {
+    font-size: .82rem; color: var(--rose-lt); text-decoration: none; font-weight: 500;
+  }
+  .help-card a:hover { color: var(--white); }
+
+  /* ── SOS MODAL ── */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.7); align-items: center; justify-content: center; padding: 1.5rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 20px; padding: 2.2rem;
+    max-width: 460px; width: 100%; position: relative;
+    animation: pop .25s ease;
+  }
+  @keyframes pop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem; background: none;
+    border: none; font-size: 1.3rem; cursor: pointer; color: var(--muted);
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem;
+    color: var(--rose); margin-bottom: 1.2rem;
+  }
+  .sos-list { list-style: none; display: flex; flex-direction: column; gap: .9rem; }
+  .sos-list li {
+    display: flex; align-items: flex-start; gap: .9rem;
+    background: var(--cream); border-radius: 12px; padding: 1rem;
+  }
+  .sos-list .sos-ico { font-size: 1.5rem; }
+  .sos-list h5 { font-size: .9rem; font-weight: 600; margin-bottom: .15rem; }
+  .sos-list p { font-size: .82rem; color: var(--muted); }
+  .sos-list a { color: var(--rose); font-weight: 600; text-decoration: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #120C10; color: rgba(255,255,255,.4);
+    text-align: center; padding: 2rem; font-size: .8rem;
+  }
+  footer strong { color: rgba(255,255,255,.7); }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.2rem; }
+    .quiz-card { padding: 1.5rem; }
+    .hero-stat-row { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Perempuan Berdaya</a>
+  <ul class="nav-links">
+    <li><a href="#quiz">Cek Hubunganmu</a></li>
+    <li><a href="#tanda">Tanda-Tanda</a></li>
+    <li><a href="#skenario">Contoh Nyata</a></li>
+    <li><a href="#langkah">Cara Keluar</a></li>
+    <li><a href="#bantuan">Bantuan</a></li>
+  </ul>
+  <button class="nav-sos" onclick="openModal()">🆘 Butuh Bantuan?</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Pemberdayaan Perempuan Indonesia</span>
+    <h1>Kamu Berhak Dicintai dengan <em>Sehat</em></h1>
+    <p>Kenali tanda-tanda hubungan toxic dalam rumah tangga, pahami dampaknya, dan temukan jalan menuju kehidupan yang lebih baik dan bermartabat.</p>
+    <div class="hero-btns">
+      <a href="#quiz" class="btn-primary">Cek Hubunganku Sekarang</a>
+      <a href="#tanda" class="btn-outline">Pelajari Lebih Lanjut</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <span class="num">622</span>
+        <small>kasus KDRT pada istri<br>tercatat Komnas Perempuan 2023</small>
+      </div>
+      <div class="hero-stat">
+        <span class="num">713</span>
+        <small>kasus kekerasan<br>oleh mantan pacar 2023</small>
+      </div>
+      <div class="hero-stat">
+        <span class="num">70%</span>
+        <small>korban tidak melapor<br>karena berbagai alasan</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <p class="section-label">Evaluasi Diri</p>
+    <h2 class="section-title">Apakah Hubunganmu Sehat?</h2>
+    <p class="section-sub">Jawab 7 pertanyaan berikut secara jujur. Kuis ini bukan diagnosis medis, namun dapat membantumu mengenali pola yang ada.</p>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="progressFill" style="width:14%"></div></div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TANDA-TANDA -->
+<section id="tanda">
+  <div class="container">
+    <p class="section-label">Kenali Lebih Dalam</p>
+    <h2 class="section-title">Tanda-Tanda Hubungan Toxic dalam Rumah Tangga</h2>
+    <p class="section-sub">Hubungan toxic tidak selalu terlihat jelas. Banyak tanda yang tersembunyi di balik dalih "cinta" atau "kekhawatiran".</p>
+    <div class="signs-grid">
+      <div class="sign-card danger">
+        <div class="sign-icon">🎛️</div>
+        <h4>Kontrol Berlebihan</h4>
+        <p>Pasangan mengatur apa yang boleh kamu pakai, ke mana pergi, dengan siapa bertemu, bahkan menggunakan alasan agama untuk mengekang kebebasanmu.</p>
+      </div>
+      <div class="sign-card danger">
+        <div class="sign-icon">😤</div>
+        <h4>Kekerasan Verbal & Emosional</h4>
+        <p>Membentak, mengolok-olok, merendahkan harga diri, mengancam. Kekerasan emosional sama merusaknya dengan kekerasan fisik.</p>
+      </div>
+      <div class="sign-card danger">
+        <div class="sign-icon">🤕</div>
+        <h4>Kekerasan Fisik</h4>
+        <p>Menampar, memukul, mendorong, atau bentuk kekerasan fisik lain. Ini adalah pelanggaran hukum dan tidak boleh ditolerir dalam bentuk apapun.</p>
+      </div>
+      <div class="sign-card warning">
+        <div class="sign-icon">🎭</div>
+        <h4>Manipulasi & Gaslighting</h4>
+        <p>Kamu dipaksa meragukan ingatan dan persepsimu sendiri. Pasangan menyalahkan kamu atas tindakan buruknya, dan kamu selalu merasa bersalah.</p>
+      </div>
+      <div class="sign-card warning">
+        <div class="sign-icon">🔒</div>
+        <h4>Isolasi Sosial</h4>
+        <p>Secara perlahan kamu dijauhkan dari keluarga dan sahabat, sehingga makin bergantung pada pasangan dan tidak punya tempat meminta bantuan.</p>
+      </div>
+      <div class="sign-card warning">
+        <div class="sign-icon">💚</div>
+        <h4>Cemburu Ekstrem</h4>
+        <p>Kecemburuan yang tidak wajar — mengecek ponselmu, melarang berbicara dengan orang lain, curiga tanpa dasar — bukan tanda cinta, tapi ketidakpercayaan.</p>
+      </div>
+      <div class="sign-card info">
+        <div class="sign-icon">⚖️</div>
+        <h4>Ketidakseimbangan Usaha</h4>
+        <p>Hanya kamu yang berjuang menjaga hubungan. Cinta selalu bertepuk sebelah tangan. Pasangan tidak peduli atau tidak memberikan timbal balik.</p>
+      </div>
+      <div class="sign-card info">
+        <div class="sign-icon">🤥</div>
+        <h4>Kebohongan & Tidak Transparan</h4>
+        <p>Pasangan sering berbohong, menyembunyikan banyak hal, dan tidak bisa dipercaya. Ketidakjujuran adalah racun bagi kepercayaan dalam hubungan.</p>
+      </div>
+      <div class="sign-card info">
+        <div class="sign-icon">😰</div>
+        <h4>Rasa Takut yang Terus-Menerus</h4>
+        <p>Kamu selalu berhati-hati agar tidak memicu amarah pasangan. Rasa takut dalam hubungan adalah sinyal serius bahwa ada sesuatu yang sangat salah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKENARIO -->
+<section id="skenario">
+  <div class="container">
+    <p class="section-label">Contoh Nyata</p>
+    <h2 class="section-title">Kenali Pola Toxic dalam Percakapan Sehari-Hari</h2>
+    <p class="section-sub">Hubungan toxic sering dimulai dari hal kecil yang kita anggap wajar. Pelajari pola-pola berikut.</p>
+    <div class="scenario-tabs">
+      <button class="s-tab active" onclick="switchTab('kontrol')">Kontrol & Isolasi</button>
+      <button class="s-tab" onclick="switchTab('gaslight')">Gaslighting</button>
+      <button class="s-tab" onclick="switchTab('verbal')">Kekerasan Verbal</button>
+      <button class="s-tab" onclick="switchTab('manipulasi')">Manipulasi Emosi</button>
+    </div>
+
+    <div id="kontrol" class="scenario-panel active">
+      <div class="scenario-box">
+        <h4>Skenario: Larangan Bertemu Teman Lama</h4>
+        <div class="chat-bubble-wrap">
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Kamu mau keluar lagi sama teman-teman kantormu? Mereka kan pengaruh buruk buat kamu."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Tapi kita sudah lama tidak ketemu, mereka teman baikku..."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Kalau kamu sayang sama aku dan keluarga, harusnya kamu lebih milih di rumah. Perempuan baik itu jaga diri, bukan keluyuran."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Ya sudah, aku batalkan saja..."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Nah, itu baru istri yang pengertian."</div>
+        </div>
+        <div class="analysis-box">
+          <h5>Analisis Pola Toxic</h5>
+          <p>Percakapan ini tampak biasa, tapi mengandung taktik kontrol berbahaya. Suami menggunakan dalih "cinta keluarga" untuk mengekang kebebasan sosial istri.</p>
+          <ul class="red-flag-list">
+            <li>Melabeli teman istri sebagai "pengaruh buruk" tanpa alasan jelas</li>
+            <li>Menggunakan standar ganda moral ("perempuan baik") untuk mempermalukan</li>
+            <li>Pujian saat istri menurut — taktik reinforcement negatif</li>
+            <li>Bertahap, isolasi sosial meningkat hingga istri kehilangan jaringan dukungan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="gaslight" class="scenario-panel">
+      <div class="scenario-box">
+        <h4>Skenario: Meragukan Ingatan & Perasaan</h4>
+        <div class="chat-bubble-wrap">
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Tadi kamu bilang aku tidak becus mengurus rumah di depan ibu mertua. Itu menyakitkan."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Hah? Aku tidak pernah bilang itu. Kamu yang terlalu sensitif dan suka lebay."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Tapi aku ingat jelas, semua orang mendengarnya..."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Itu yang kamu pikir kamu dengar. Otakmu sudah tidak beres. Selalu saja dramatis."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Maaf, mungkin aku salah dengar..."</div>
+        </div>
+        <div class="analysis-box">
+          <h5>Analisis Pola Toxic</h5>
+          <p>Ini adalah contoh gaslighting klasik — bentuk manipulasi psikologis paling merusak dalam hubungan.</p>
+          <ul class="red-flag-list">
+            <li>Menyangkal perkataan yang sudah terjadi ("aku tidak pernah bilang itu")</li>
+            <li>Menyerang persepsi korban ("terlalu sensitif", "dramatis")</li>
+            <li>Meragukan kesehatan mental korban ("otakmu tidak beres")</li>
+            <li>Korban akhirnya meminta maaf untuk hal yang bukan salahnya</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="verbal" class="scenario-panel">
+      <div class="scenario-box">
+        <h4>Skenario: Penghinaan & Kekerasan Verbal</h4>
+        <div class="chat-bubble-wrap">
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Masakannya agak gosong, maaf ya. Tadi anak rewel..."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Ini namanya masak? Kerja di rumah doang tidak bisa! Kamu itu benar-benar tidak berguna."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Aku sudah berusaha keras, seharian aku—"</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Diam! Jangan membela diri. Istri model kamu ini yang bikin malu keluarga!"</div>
+        </div>
+        <div class="analysis-box">
+          <h5>Analisis Pola Toxic</h5>
+          <p>Kekerasan verbal seperti ini dikategorikan sebagai KDRT (Kekerasan Dalam Rumah Tangga) dan merupakan pelanggaran UU No. 23 Tahun 2004.</p>
+          <ul class="red-flag-list">
+            <li>Penghinaan personal ("tidak berguna", "malu keluarga")</li>
+            <li>Tidak proporsional — respons ekstrem atas kesalahan kecil</li>
+            <li>Tidak memberi ruang untuk menjelaskan diri</li>
+            <li>Jangka panjang: merusak harga diri dan kepercayaan diri korban</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="manipulasi" class="scenario-panel">
+      <div class="scenario-box">
+        <h4>Skenario: Manipulasi Emosi & Ancaman</h4>
+        <div class="chat-bubble-wrap">
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Aku perlu bicara tentang perlakuanmu yang kemarin. Itu tidak adil."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Kamu berani protes? Setelah semua yang sudah aku lakukan? Aku bisa saja pergi dari hidup kamu."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Aku hanya ingin kita komunikasi dengan baik—"</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Kalau kamu tidak suka caraku, ya sudah cari suami lain. Lihat saja anak-anak nanti kalau kita bercerai — itu salahmu."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Tapi kita sudah lama tidak ketemu, mereka teman baikku..."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Kalau kamu sayang sama aku dan keluarga, harusnya kamu lebih milih di rumah. Perempuan baik itu jaga diri, bukan keluyuran."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Ya sudah, aku batalkan saja..."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Nah, itu baru istri yang pengertian."</div>
+        </div>
+        <div class="analysis-box">
+          <h5>Analisis Pola Toxic</h5>
+          <p>Percakapan ini tampak biasa, tapi mengandung taktik kontrol berbahaya. Suami menggunakan dalih "cinta keluarga" untuk mengekang kebebasan sosial istri.</p>
+          <ul class="red-flag-list">
+            <li>Melabeli teman istri sebagai "pengaruh buruk" tanpa alasan jelas</li>
+            <li>Menggunakan standar ganda moral ("perempuan baik") untuk mempermalukan</li>
+            <li>Pujian saat istri menurut — taktik reinforcement negatif</li>
+            <li>Bertahap, isolasi sosial meningkat hingga istri kehilangan jaringan dukungan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="gaslight" class="scenario-panel">
+      <div class="scenario-box">
+        <h4>Skenario: Meragukan Ingatan & Perasaan</h4>
+        <div class="chat-bubble-wrap">
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Tadi kamu bilang aku tidak becus mengurus rumah di depan ibu mertua. Itu menyakitkan."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Hah? Aku tidak pernah bilang itu. Kamu yang terlalu sensitif dan suka lebay."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Tapi aku ingat jelas, semua orang mendengarnya..."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Itu yang kamu pikir kamu dengar. Otakmu sudah tidak beres. Selalu saja dramatis."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Maaf, mungkin aku salah dengar..."</div>
+        </div>
+        <div class="analysis-box">
+          <h5>Analisis Pola Toxic</h5>
+          <p>Ini adalah contoh gaslighting klasik — bentuk manipulasi psikologis paling merusak dalam hubungan.</p>
+          <ul class="red-flag-list">
+            <li>Menyangkal perkataan yang sudah terjadi ("aku tidak pernah bilang itu")</li>
+            <li>Menyerang persepsi korban ("terlalu sensitif", "dramatis")</li>
+            <li>Meragukan kesehatan mental korban ("otakmu tidak beres")</li>
+            <li>Korban akhirnya meminta maaf untuk hal yang bukan salahnya</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="verbal" class="scenario-panel">
+      <div class="scenario-box">
+        <h4>Skenario: Penghinaan & Kekerasan Verbal</h4>
+        <div class="chat-bubble-wrap">
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Masakannya agak gosong, maaf ya. Tadi anak rewel..."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Ini namanya masak? Kerja di rumah doang tidak bisa! Kamu itu benar-benar tidak berguna."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Aku sudah berusaha keras, seharian aku—"</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Diam! Jangan membela diri. Istri model kamu ini yang bikin malu keluarga!"</div>
+        </div>
+        <div class="analysis-box">
+          <h5>Analisis Pola Toxic</h5>
+          <p>Kekerasan verbal seperti ini dikategorikan sebagai KDRT (Kekerasan Dalam Rumah Tangga) dan merupakan pelanggaran UU No. 23 Tahun 2004.</p>
+          <ul class="red-flag-list">
+            <li>Penghinaan personal ("tidak berguna", "malu keluarga")</li>
+            <li>Tidak proporsional — respons ekstrem atas kesalahan kecil</li>
+            <li>Tidak memberi ruang untuk menjelaskan diri</li>
+            <li>Jangka panjang: merusak harga diri dan kepercayaan diri korban</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="manipulasi" class="scenario-panel">
+      <div class="scenario-box">
+        <h4>Skenario: Manipulasi Emosi & Ancaman</h4>
+        <div class="chat-bubble-wrap">
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Aku perlu bicara tentang perlakuanmu yang kemarin. Itu tidak adil."</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Kamu berani protes? Setelah semua yang sudah aku lakukan? Aku bisa saja pergi dari hidup kamu."</div>
+          <p class="bubble-label right">Istri</p>
+          <div class="bubble her">"Aku hanya ingin kita komunikasi dengan baik—"</div>
+          <p class="bubble-label">Suami</p>
+          <div class="bubble him">"Kalau kamu tidak suka caraku, ya sudah cari suami lain. Lihat saja anak-anak nanti kalau kita bercerai — itu salahmu."</div>
+        </div>
+        <div class="analysis-box">
+          <div class="analysis-box">
+          <h5>Analisis Pola Toxic</h5>
+          <p>Manipulasi emosi menggunakan ketakutan dan rasa bersalah untuk membungkam dan mengendalikan pasangan.</p>
+          <ul class="red-flag-list">
+            <li>Ancaman pergi/cerai untuk membungkam komunikasi yang sehat</li>
+            <li>Menyalahkan korban atas konsekuensi tindakan pelaku</li>
+            <li>Menggunakan anak sebagai "senjata" emosional</li>
+            <li>Tidak mau bertanggung jawab atas perilakunya sendiri</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGKAH -->
+<section id="langkah">
+  <div class="container">
+    <p class="section-label">Jalan ke Depan</p>
+    <h2 class="section-title">Langkah Keluar dari Hubungan Toxic</h2>
+    <p class="section-sub">Meninggalkan hubungan yang merugikan membutuhkan keberanian dan strategi. Kamu tidak sendirian.</p>
+    <div class="steps-list">
+      <div class="step-item">
+        <span class="step-num">01</span>
+        <div class="step-body">
+          <h4>Akui Kenyataannya</h4>
+          <p>Langkah pertama adalah menyadari dan mengakui bahwa hubunganmu tidak sehat. Lepas harapan bahwa pasangan akan berubah tanpa kemauan dari dirinya sendiri. Teman atau keluarga mungkin sudah lebih dulu melihat tanda-tandanya.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">02</span>
+        <div class="step-body">
+          <h4>Cari Dukungan Orang Terpercaya</h4>
+          <p>Bicarakan situasimu kepada keluarga, sahabat, atau konselor yang bisa dipercaya. Dukungan sosial sangat penting untuk memperkuat keberanianmu dan mencegah godaan untuk kembali.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">03</span>
+        <div class="step-body">
+          <h4>Siapkan Rencana Keamanan</h4>
+          <p>Jika ada ancaman kekerasan fisik, siapkan langkah keluar dengan hati-hati: simpan dokumen penting (KTP, akta nikah, akta lahir anak), siapkan uang darurat, dan tentukan tempat aman untuk berlindung.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">04</span>
+        <div class="step-body">
+          <h4>Tetapkan Batasan yang Jelas</h4>
+          <p>Tentukan apa yang bisa dan tidak bisa kamu terima. Tolak komunikasi yang tidak perlu, hindari rasa bersalah karena memilih diri sendiri. Batasan adalah cara melindungi kesehatan mentalmu.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">05</span>
+        <div class="step-body">
+          <h4>Cari Bantuan Profesional & Hukum</h4>
+          <p>Psikolog atau terapis dapat membantumu mengenali pola manipulasi, memproses trauma, dan mempersiapkan diri. Jika ada KDRT, laporkan ke Komnas Perempuan, LBH APIK, atau polisi.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">06</span>
+        <div class="step-body">
+          <h4>Fokus pada Pemulihan Diri</h4>
+          <p>Setelah keluar, beri waktu untuk menyembuhkan luka emosional. Lakukan hobi, olahraga, meditasi. Bangun kembali percaya diri dengan mengasah potensi dan minat pribadimu. Kamu berhak bahagia.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">07</span>
+        <div class="step-body">
+          <h4>Maafkan Dirimu Sendiri</h4>
+          <p>Merasa bersalah setelah meninggalkan pasangan toxic adalah hal yang wajar. Ingat: mengakhiri hubungan yang merusak adalah bentuk keberanian dan cinta pada diri sendiri.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MITOS -->
+<section id="mitos" style="background: var(--cream);">
+  <div class="container">
+    <p class="section-label">Luruskan Pemahaman</p>
+    <h2 class="section-title">Mitos vs Fakta tentang KDRT & Hubungan Toxic</h2>
+    <p class="section-sub">Banyak mitos yang membuat perempuan bertahan dalam hubungan yang menyakitkan. Mari luruskan satu per satu.</p>
+    <div class="myth-grid">
+      <div class="myth-card" onclick="toggleMyth(this)">
+        <div class="myth-header">
+          <span>"Itu urusan rumah tangga orang, jangan ikut campur."</span>
+          <span class="myth-badge">Mitos</span>
+        </div>
+        <div class="myth-body">
+          KDRT dan hubungan toxic bukan urusan privat — ini adalah pelanggaran HAM dan diatur dalam UU No. 23 Tahun 2004. Semua pihak berhak dan bahkan wajib melaporkan jika mengetahui adanya KDRT.
+          <div class="truth"><strong>✅ Fakta:</strong> KDRT adalah tindak pidana. Negara hadir melalui berbagai lembaga perlindungan perempuan untuk memberikan bantuan.</div>
+        </div>
+      </div>
+      <div class="myth-card" onclick="toggleMyth(this)">
+        <div class="myth-header">
+          <span>"Dia memukul karena sayang dan khawatir."</span>
+          <span class="myth-badge">Mitos</span>
+        </div>
+        <div class="myth-body">
+          Cinta sejati tidak pernah menyakiti. Kekerasan fisik bukan ekspresi cinta — itu adalah masalah kontrol dan kemarahan yang tidak terkelola. Tidak ada alasan yang membenarkan kekerasan.
+          <div class="truth"><strong>✅ Fakta:</strong> Hubungan yang sehat dibangun atas dasar rasa hormat, kepercayaan, dan komunikasi, bukan rasa takut.</div>
+        </div>
+      </div>
+      <div class="myth-card" onclick="toggleMyth(this)">
+        <div class="myth-header">
+          <span>"Bertahan demi anak adalah pilihan terbaik."</span>
+          <span class="myth-badge">Mitos</span>
+        </div>
+        <div class="myth-body">
+          Anak-anak yang tumbuh dalam rumah tangga penuh konflik dan kekerasan mengalami trauma mendalam yang memengaruhi perkembangan mereka. Keluarga yang tidak sehat sangat berpengaruh pada proses tumbuh kembang anak.
+          <div class="truth"><strong>✅ Fakta:</strong> Anak membutuhkan lingkungan yang aman dan sehat. Orang tua yang bahagia dan sehat mental adalah hadiah terbaik untuk anak.</div>
+        </div>
+      </div>
+      <div class="myth-card" onclick="toggleMyth(this)">
+        <div class="myth-header">
+          <span>"Perempuan yang kena KDRT pasti lemah dan bodoh."</span>
+          <span class="myth-badge">Mitos</span>
+        </div>
+        <div class="myth-body">
+          KDRT bisa terjadi pada siapa saja tanpa memandang tingkat pendidikan, ekonomi, atau kecerdasan. Pelaku menggunakan taktik psikologis yang sangat terencana untuk melemahkan korban secara bertahap.
+          <div class="truth"><strong>✅ Fakta:</strong> Korban KDRT bukan orang lemah. Mereka adalah penyintas yang menghadapi situasi sangat kompleks dengan sumber daya yang terbatas.</div>
+        </div>
+      </div>
+      <div class="myth-card" onclick="toggleMyth(this)">
+        <div class="myth-header">
+          <span>"Tidak ada kekerasan fisik, berarti tidak ada masalah."</span>
+          <span class="myth-badge">Mitos</span>
+        </div>
+        <div class="myth-body">
+          Kekerasan emosional, manipulasi, dan kontrol berlebihan sama merusaknya dengan kekerasan fisik. Kekerasan verbal seperti membentak dan mengolok-olok juga termasuk dalam definisi KDRT menurut hukum Indonesia.
+          <div class="truth"><strong>✅ Fakta:</strong> UU PKDRT mencakup kekerasan psikis, seksual, dan penelantaran, tidak hanya fisik.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANTUAN -->
+<section id="bantuan">
+  <div class="container">
+    <p class="section-label">Kamu Tidak Sendirian</p>
+    <h2 class="section-title">Pusat Bantuan & Dukungan</h2>
+    <p class="section-sub">Ada banyak pihak yang siap membantumu. Jangan ragu untuk menghubungi mereka.</p>
+    <div class="help-grid">
+      <div class="help-card">
+        <div class="hc-icon">📞</div>
+        <h4>Komnas Perempuan</h4>
+        <p>Komisi Nasional Anti Kekerasan Terhadap Perempuan — lembaga negara untuk perlindungan perempuan</p>
+        <a href="tel:021-3903963">📲 021-3903963</a><br>
+        <a href="https://komnasperempuan.go.id" target="_blank">🌐 komnasperempuan.go.id</a>
+      </div>
+      <div class="help-card">
+        <div class="hc-icon">⚖️</div>
+        <h4>LBH APIK</h4>
+        <p>Lembaga Bantuan Hukum Asosiasi Perempuan Indonesia untuk Keadilan — bantuan hukum gratis</p>
+        <a href="tel:021-8779-3485">📲 021-8779-3485</a><br>
+        <a href="https://lbhapik.org" target="_blank">🌐 lbhapik.org</a>
+      </div>
+      <div class="help-card">
+        <div class="hc-icon">🏠</div>
+        <h4>SAPA Indonesia</h4>
+        <p>Jaringan layanan berbasis komunitas untuk perempuan dan anak korban kekerasan di seluruh Indonesia</p>
+        <a href="tel:119-ext-8">📲 Hotline 119 ext 8</a><br>
+        <a href="https://sapaindonesia.or.id" target="_blank">🌐 sapaindonesia.or.id</a>
+      </div>
+      <div class="help-card">
+        <div class="hc-icon">👮</div>
+        <h4>Unit PPA Polri</h4>
+        <p>Unit Perlindungan Perempuan dan Anak — tersedia di setiap Polsek dan Polres di seluruh Indonesia</p>
+        <a href="tel:110">📲 Hubungi 110</a>
+      </div>
+      <div class="help-card">
+        <div class="hc-icon">💬</div>
+        <h4>Into The Light Indonesia</h4>
+        <p>Layanan konseling dan dukungan kesehatan mental, termasuk untuk korban trauma hubungan</p>
+        <a href="https://www.intothelightid.org" target="_blank">🌐 intothelightid.org</a>
+      </div>
+      <div class="help-card">
+        <div class="hc-icon">🏥</div>
+        <h4>Puskesmas & Rumah Sakit</h4>
+        <p>Visum dan penanganan luka dapat dilakukan secara gratis dengan BPJS. Dokter wajib merahasiakan identitasmu.</p>
+        <a href="tel:119">📲 Hotline Kemenkes 119</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Perempuan Berdaya</strong> — Platform edukasi tentang pemberdayaan perempuan &amp; kesehatan hubungan<br>
+  <span style="margin-top:.4rem;display:block">Konten disusun berdasarkan data Komnas Perempuan, Alodokter, KlikDokter, dan sumber terpercaya lainnya · Bukan pengganti konsultasi profesional</span>
+</footer>
+
+<!-- SOS MODAL -->
+<div class="modal-backdrop" id="sosModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>🆘 Butuh Bantuan Segera?</h3>
+    <ul class="sos-list">
+      <li>
+        <span class="sos-ico">🚨</span>
+        <div>
+          <h5>Dalam bahaya sekarang?</h5>
+          <p>Hubungi <a href="tel:110">110 (Polisi)</a> atau <a href="tel:119">119 (Darurat Medis)</a> segera.</p>
+        </div>
+      </li>
+      <li>
+        <span class="sos-ico">💬</span>
+        <div>
+          <h5>Perlu bicara dengan seseorang?</h5>
+          <p>Komnas Perempuan: <a href="tel:021-3903963">021-3903963</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="sos-ico">⚖️</span>
+        <div>
+          <h5>Butuh bantuan hukum?</h5>
+          <p>LBH APIK: <a href="tel:021-8779-3485">021-8779-3485</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="sos-ico">🏠</span>
+        <div>
+          <h5>Butuh tempat aman?</h5>
+          <p>Hotline SAPA: <a href="tel:119">119 ext 8</a> untuk rujukan shelter terdekat.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script>
+/* ── QUIZ ── */
+const questions = [
+  {
+    q: "Apakah pasanganmu sering mengontrol dengan siapa kamu boleh bertemu atau berkomunikasi?",
+    opts: ["Tidak pernah","Kadang-kadang","Sering","Selalu"],
+    scores: [0,1,2,3]
+  },
+  {
+    q: "Apakah kamu sering merasa takut atau berhati-hati agar tidak memancing amarah pasanganmu?",
+    opts: ["Tidak pernah","Jarang","Cukup sering","Hampir selalu"],
+    scores: [0,1,2,3]
+  },
+  {
+    q: "Apakah pasanganmu pernah merendahkan, mengolok-olok, atau menghina kamu — baik di depan umum maupun berdua saja?",
+    opts: ["Tidak pernah","Pernah sekali dua kali","Cukup sering","Sudah menjadi kebiasaan"],
+    scores: [0,1,2,3]
+  },
+  {
+    q: "Apakah kamu sering merasa bersalah tanpa alasan yang jelas, atau merasa kamulah yang selalu salah?",
+    opts: ["Tidak pernah","Jarang","Cukup sering","Hampir selalu"],
+    scores: [0,1,2,3]
+  },
+  {
+    q: "Apakah pasanganmu pernah mengancammu, baik ancaman fisik, ancaman pergi, maupun ancaman menggunakan anak-anak?",
+    opts: ["Tidak pernah","Sekali pernah","Beberapa kali","Sering"],
+    scores: [0,1,2,3]
+  },
+  {
+    q: "Apakah kamu merasa kamu telah kehilangan jati dirimu sejak bersama pasanganmu?",
+    opts: ["Sama sekali tidak","Sedikit","Cukup banyak","Sangat banyak"],
+    scores: [0,1,2,3]
+  },
+  {
+    q: "Apakah hubunganmu lebih banyak mendatangkan rasa lelah, sedih, atau cemas daripada kebahagiaan?",
+    opts: ["Tidak, aku cukup bahagia","Kadang ya kadang tidak","Lebih banyak negatifnya","Ya, hampir selalu"],
+    scores: [0,1,2,3]
+  }
+];
+
+let current = 0, selected = null, total = 0;
+const answers = new Array(questions.length).fill(-1);
+
+function renderQuestion() {
+  const q = questions[current];
+  const progress = ((current + 1) / questions.length) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+
+  document.getElementById('quizBody').innerHTML = `
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem">Pertanyaan ${current+1} dari ${questions.length}</p>
+    <p class="quiz-q">${q.q}</p>
+    <div class="quiz-options">
+      ${q.opts.map((o,i) => `
+        <button class="quiz-opt ${answers[current] === i ? 'selected':''}" onclick="selectOpt(${i})">${o}</button>
+      `).join('')}
+    </div>
+    <div class="quiz-nav">
+      ${current > 0 ? `<button class="quiz-next" style="background:var(--muted)" onclick="prevQ()">← Kembali</button>` : ''}
+      <button class="quiz-next" onclick="nextQ()">${current === questions.length-1 ? 'Lihat Hasil' : 'Lanjut →'}</button>
+    </div>
+  `;
+}
+
+function selectOpt(i) {
+  answers[current] = i;
+  document.querySelectorAll('.quiz-opt').forEach((b,j) => {
+    b.classList.toggle('selected', j === i);
+  });
+}
+function nextQ() {
+  if (answers[current] === -1) { alert('Pilih salah satu jawaban terlebih dahulu.'); return; }
+  if (current < questions.length - 1) { current++; renderQuestion(); }
+  else { showResult(); }
+}
+
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function showResult() {
+  const score = answers.reduce((s,a,i) => s + questions[i].scores[a], 0);
+  const max = questions.length * 3;
+  const pct = Math.round(score / max * 100);
+
+  let icon, title, msg, color;
+  if (pct <= 20) {
+    icon='💚'; title='Hubunganmu Tampak Sehat'; color='var(--sage)';
+    msg='Berdasarkan jawabanmu, hubunganmu tidak menunjukkan tanda-tanda toxic yang signifikan. Tetaplah menjaga komunikasi terbuka dan rasa hormat satu sama lain.';
+  } else if (pct <= 45) {
+    icon='💛'; title='Ada Beberapa Tanda yang Perlu Diperhatikan'; color='var(--gold)';
+    msg='Ada beberapa pola yang perlu kamu cermati. Komunikasikan kekhawatiranmu dengan pasangan atau pertimbangkan konseling pasangan untuk mencegah eskalasi.';
+  } else if (pct <= 70) {
+    icon='🔴'; title='Hubunganmu Menunjukkan Tanda-Tanda Toxic'; color='var(--rose)';
+    msg='Jawabanmu menunjukkan pola yang mengkhawatirkan. Sangat disarankan untuk berbicara dengan psikolog atau konselor yang bisa membantumu mengevaluasi situasi ini dengan aman.';
+  } else {
+    icon='🚨'; title='Hubunganmu Berisiko Tinggi'; color='#a03349';
+    msg='Jawabanmu menunjukkan tanda-tanda hubungan yang sangat tidak sehat dan berpotensi berbahaya. Tolong segera cari bantuan dari orang terpercaya atau hubungi lembaga perlindungan perempuan.';
+  }
+
+  document.getElementById('quizCard').innerHTML = `
+    <div class="quiz-result" style="display:block">
+      <div class="result-icon">${icon}</div>
+      <div class="score-badge" style="color:${color}">${pct}%</div>
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem">tingkat kekhawatiran berdasarkan jawabanmu</p>
+      <h3 style="color:${color}">${title}</h3>
+      <p>${msg}</p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+        <button class="quiz-next" onclick="resetQuiz()">Ulangi Kuis</button>
+        ${pct > 45 ? `<button class="quiz-next" style="background:var(--sage)" onclick="openModal()">Cari Bantuan</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function resetQuiz() {
+  current = 0; answers.fill(-1);
+  document.getElementById('quizCard').innerHTML = `
+    <div class="quiz-progress"><div class="quiz-progress-fill" id="progressFill" style="width:14%"></div></div>
+    <div id="quizBody"></div>
+  `;
+  renderQuestion();
+}
+
+renderQuestion();
+
+/* ── SCENARIO TABS ── */
+function switchTab(id) {
+  document.querySelectorAll('.scenario-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.s-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* ── MYTHS ── */
+function toggleMyth(card) {
+  card.classList.toggle('open');
+}
+
+/* ── MODAL ── */
+function openModal() {
+  document.getElementById('sosModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('sosModal').classList.remove('open');
+}
+document.getElementById('sosModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
